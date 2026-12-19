@@ -1,8 +1,8 @@
+/* 333135440 Peleg Sacher */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#define NULL 0
 typedef unsigned char uchar;
 
 
@@ -136,8 +136,10 @@ void write_byte(cache_t cache, uchar* start, long int off, uchar new) {
                 set[i].frequency++;
                 set[i].block[offset] = new;
                 start[off] = new;
+                return;
             }
 
+            // finds the minimum frequency incase of a miss
             minFrequency(minFreq, set[i].frequency, i);
             continue;
         }

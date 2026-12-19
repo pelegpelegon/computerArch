@@ -1,3 +1,4 @@
+/* 333135440 Peleg Sacher */
 .section .text
 .global average_access_time
 .type average_access_time, @function
@@ -36,7 +37,7 @@ average_access_time:
     vxorpd %xmm0, %xmm0, %xmm0
 
 .exit:
-    movq %rsp, %rbp
+    movq %rbp, %rsp
     popq %rbp
     ret
 
@@ -70,6 +71,6 @@ estimated_total_time:
 
     # exits
     popq %rbx
-    movq %rsp, %rbp
+    movq %rbp, %rsp
     popq %rbp
     ret
