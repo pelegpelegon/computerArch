@@ -64,19 +64,21 @@ int findLongestPiMatch(char* buf, int size) {
     char piDigits[] = "3141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117067";
     int piLength = 100;
     int longestMatch = 0;
-    
-    // search - check every position for longest match
+    int currentMatch;
+
+    // search - check every position that is 3 for longest match
     for (int i = 0; i < size; i++) {
-        int currentMatch = 0;
-        bool isInRow = true;
+        currentMatch = 0;
         
-        // Check how many consecutive pi digits match starting at position i
+
+        if (buf[i] != '3') continue;
+        // Check how many consecutive pi digits match starting at position i which is a three
         for (int j = 0; j < piLength && (i + j) < size; j++) {
-            if (buf[i + j] == piDigits[j] && isInRow) {
+            if (buf[i + j] == piDigits[j]) {
                 currentMatch++;
             }
             else {
-                isInRow = false;
+                break;
             }
         }
         
