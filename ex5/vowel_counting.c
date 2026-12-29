@@ -583,11 +583,11 @@ int countVowels(char* buf, int size) {
         forking to four independent processes, each process does its own separate function,
         completely independet from other processes variables,
         and after ward wait for its child to terminate and exits.
-    
     */
     
-    int pid1 = fork();
     
+    int pid1 = fork();
+/*
     if (pid1 == 0) {
         // child process 1
 
@@ -600,8 +600,57 @@ int countVowels(char* buf, int size) {
             int pid3 = fork();
             if (pid3 == 0) {
                 // child process 3
-                // analysis - counts '3' at sparse addresses
-                analyzeAtSparseAddresses(buf, size);
+
+            // analysis - counts '3' at sparse addresses
+            analyzeAtSparseAddresses(buf, size);
+            exit(0);
+
+
+
+
+            }
+
+            // Find best Hamming match to pi digits
+            findBestHammingMatch(buf, size);
+            wait(&status);
+            exit(0);
+        }
+
+
+
+
+
+        // pi digits check - find longest matching substring
+        int longestPiMatch = findLongestPiMatch(buf, size);
+        printf("Longest pi digit match found: %d characters\n", longestPiMatch);
+        wait(&status);
+        exit(0);
+
+
+
+
+
+
+
+
+    }*/
+
+    if (pid1 == 0) {
+        // child process 1
+        
+
+        int pid2 = fork();
+        if (pid2 == 0) {
+            // child process 2
+
+
+            int pid3 = fork();
+            if (pid3 == 0) {
+                // child process 3
+
+                // pi digits check - find longest matching substring
+                int longestPiMatch = findLongestPiMatch(buf, size);
+                printf("Longest pi digit match found: %d characters\n", longestPiMatch);
                 exit(0);
             }
 
@@ -611,12 +660,23 @@ int countVowels(char* buf, int size) {
             exit(0);
         }
 
+
+        // analysis - counts '3' at sparse addresses
+        analyzeAtSparseAddresses(buf, size);
+        wait(&status); 
+        exit(0);
+        
+        /*
         // pi digits check - find longest matching substring
         int longestPiMatch = findLongestPiMatch(buf, size);
         printf("Longest pi digit match found: %d characters\n", longestPiMatch);
-        wait(&status);
-        exit(0);
 
+        // Find best Hamming match to pi digits
+        findBestHammingMatch(buf, size);
+
+        
+        // analysis - counts '3' at sparse addresses
+        analyzeAtSparseAddresses(buf, size);*/
     }
 
     char c;
@@ -632,12 +692,10 @@ int countVowels(char* buf, int size) {
         }
     }
 
-
     wait(&status);
+    
     return vowelCount;
 }
-
-
 
 
 
